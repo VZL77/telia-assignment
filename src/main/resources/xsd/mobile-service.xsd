@@ -1,0 +1,92 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://mobile.org/telia"
+           targetNamespace="http://mobile.org/telia"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="PostServiceRequest">
+        <xs:sequence>
+            <xs:element name="ServiceId" type="xs:string"/>
+            <xs:element name="ServiceType" type="xs:string"/>
+            <xs:element name="CustomerId" type="xs:string"/>
+            <xs:element name="SubscriptionId" type="xs:string"/>
+            <xs:element name="ServiceDetails" type="tns:ServiceDetails"/>
+            <xs:element name="CustomerDetails" type="tns:CustomerDetails"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ServiceDetails">
+        <xs:sequence>
+            <xs:element name="PlanType" type="xs:string"/>
+            <xs:element name="DataLimit" type="tns:Address" minOccurs="0"/>
+            <xs:element name="RoamingEnabled" type="xs:string"/>
+            <xs:element name="AdditionalServices" type="tns:AdditionalServices" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="AdditionalServices">
+        <xs:sequence>
+            <xs:element name="Service" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CustomerDetails">
+        <xs:sequence>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="Address" type="tns:Address" minOccurs="0"/>
+            <xs:element name="ContactNumber" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Address">
+        <xs:sequence>
+            <xs:element name="Street" type="xs:string" minOccurs="0"/>
+            <xs:element name="City" type="xs:string" minOccurs="0"/>
+            <xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Country" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="GetServiceRequest">
+        <xs:sequence>
+            <xs:element name="ServiceId" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="UpdateServiceRequest">
+        <xs:sequence>
+            <xs:element name="ServiceId" type="xs:string"/>
+            <xs:element name="CustomerId" type="xs:string"/>
+            <xs:element name="ServiceDetails" type="tns:ServiceDetails"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="DeleteServiceRequest">
+        <xs:sequence>
+            <xs:element name="ServiceId" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="GetServiceResponse">
+        <xs:sequence>
+            <xs:element name="Status" type="xs:string"/>
+            <xs:element name="Message" type="xs:string" minOccurs="0"/>
+            <xs:element name="ErrorCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="ErrorMessage" type="xs:string" minOccurs="0"/>
+            <xs:element name="ServiceData" type="tns:PostServiceRequest" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ServiceResponse">
+        <xs:sequence>
+            <xs:element name="Status" type="xs:string"/>
+            <xs:element name="Message" type="xs:string" minOccurs="0"/>
+            <xs:element name="ErrorCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="ErrorMessage" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
