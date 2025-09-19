@@ -18,7 +18,7 @@
         <xs:sequence>
             <xs:element name="PlanType" type="xs:string"/>
             <xs:element name="DataLimit" type="tns:Address" minOccurs="0"/>
-            <xs:element name="RoamingEnabled" type="xs:string"/>
+            <xs:element name="RoamingEnabled" type="xs:boolean"/>
             <xs:element name="AdditionalServices" type="tns:AdditionalServices" minOccurs="0"/>
         </xs:sequence>
     </xs:complexType>
@@ -59,6 +59,7 @@
             <xs:element name="ServiceId" type="xs:string"/>
             <xs:element name="CustomerId" type="xs:string"/>
             <xs:element name="ServiceDetails" type="tns:ServiceDetails"/>
+            <xs:element name="CustomerDetails" type="tns:CustomerDetails"/>
         </xs:sequence>
     </xs:complexType>
 
@@ -80,7 +81,7 @@
         </xs:sequence>
     </xs:complexType>
 
-    <xs:complexType name="ServiceResponse">
+    <xs:complexType name="PostServiceResponse">
         <xs:sequence>
             <xs:element name="Status" type="xs:string"/>
             <xs:element name="Message" type="xs:string" minOccurs="0"/>
