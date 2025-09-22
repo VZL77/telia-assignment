@@ -18,9 +18,16 @@ public class MobileServiceProviderService {
 
     private final MobileServiceProviderRepository repository;
 
-    public MobileServiceProviderService(MobileServiceProviderMapper mapper, MobileServiceProviderRepository repository) {
+    private final TransformationService transformationService;
+
+    public MobileServiceProviderService(
+            MobileServiceProviderMapper mapper,
+            MobileServiceProviderRepository repository,
+            TransformationService transformationService
+    ) {
         this.mapper = mapper;
         this.repository = repository;
+        this.transformationService = transformationService;
     }
 
     public PostServiceResponse createMobileService(PostServiceRequest request) {
@@ -42,6 +49,7 @@ public class MobileServiceProviderService {
         var response = new GetServiceResponse();
         return getById(serviceId)
                 .map(mapper::toServiceDataResponse)
+                .map(transformationService::applyTransformations)
                 .map(s -> {
                     response.setStatus("Success");
                     response.setMessage("Service successfully retrieved");
