@@ -1,6 +1,6 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           xmlns:tns="http://mobile.org/telia"
-           targetNamespace="http://mobile.org/telia"
+           xmlns:tns="http://telia.vilius.com/soap"
+           targetNamespace="http://telia.vilius.com/soap"
            elementFormDefault="qualified">
 
     <xs:complexType name="PostServiceRequest">
@@ -9,15 +9,15 @@
             <xs:element name="ServiceType" type="xs:string"/>
             <xs:element name="CustomerId" type="xs:string"/>
             <xs:element name="SubscriptionId" type="xs:string"/>
-            <xs:element name="ServiceDetails" type="tns:ServiceDetails"/>
-            <xs:element name="CustomerDetails" type="tns:CustomerDetails"/>
+            <xs:element name="ServiceDetailsRequest" type="tns:ServiceDetailsRequest"/>
+            <xs:element name="CustomerDetailsRequest" type="tns:CustomerDetailsRequest"/>
         </xs:sequence>
     </xs:complexType>
 
-    <xs:complexType name="ServiceDetails">
+    <xs:complexType name="ServiceDetailsRequest">
         <xs:sequence>
             <xs:element name="PlanType" type="xs:string"/>
-            <xs:element name="DataLimit" type="tns:Address" minOccurs="0"/>
+            <xs:element name="DataLimit" type="xs:string" minOccurs="0"/>
             <xs:element name="RoamingEnabled" type="xs:boolean"/>
             <xs:element name="AdditionalServices" type="tns:AdditionalServices" minOccurs="0"/>
         </xs:sequence>
@@ -25,11 +25,11 @@
 
     <xs:complexType name="AdditionalServices">
         <xs:sequence>
-            <xs:element name="Service" type="xs:string" maxOccurs="unbounded"/>
+            <xs:element name="Service" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
         </xs:sequence>
     </xs:complexType>
 
-    <xs:complexType name="CustomerDetails">
+    <xs:complexType name="CustomerDetailsRequest">
         <xs:sequence>
             <xs:element name="Name" type="xs:string"/>
             <xs:element name="Address" type="tns:Address" minOccurs="0"/>
@@ -57,9 +57,9 @@
     <xs:complexType name="UpdateServiceRequest">
         <xs:sequence>
             <xs:element name="ServiceId" type="xs:string"/>
-            <xs:element name="CustomerId" type="xs:string"/>
-            <xs:element name="ServiceDetails" type="tns:ServiceDetails"/>
-            <xs:element name="CustomerDetails" type="tns:CustomerDetails"/>
+            <xs:element name="customerId" type="xs:string" minOccurs="0"/>
+            <xs:element name="ServiceDetailsRequest" type="tns:ServiceDetailsRequest"/>
+            <xs:element name="CustomerDetailsRequest" type="tns:CustomerDetailsRequest"/>
         </xs:sequence>
     </xs:complexType>
 
@@ -77,7 +77,7 @@
             <xs:element name="Message" type="xs:string" minOccurs="0"/>
             <xs:element name="ErrorCode" type="xs:string" minOccurs="0"/>
             <xs:element name="ErrorMessage" type="xs:string" minOccurs="0"/>
-            <xs:element name="ServiceData" type="tns:PostServiceRequest" minOccurs="0"/>
+            <xs:element name="ServiceData" type="tns:ServiceDataResponse" minOccurs="0"/>
         </xs:sequence>
     </xs:complexType>
 
@@ -87,6 +87,37 @@
             <xs:element name="Message" type="xs:string" minOccurs="0"/>
             <xs:element name="ErrorCode" type="xs:string" minOccurs="0"/>
             <xs:element name="ErrorMessage" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ServiceDataResponse">
+        <xs:sequence>
+            <xs:element name="ServiceId" type="xs:string"/>
+            <xs:element name="ServiceType" type="xs:string"/>
+            <xs:element name="CustomerId" type="xs:string"/>
+            <xs:element name="SubscriptionId" type="xs:string"/>
+            <xs:element name="ServiceDetailsResponse" type="tns:ServiceDetailsResponse"/>
+            <xs:element name="CustomerDetailsResponse" type="tns:CustomerDetailsResponse"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ServiceDetailsResponse">
+        <xs:sequence>
+            <xs:element name="PlanType" type="xs:string"/>
+            <xs:element name="DataLimit" type="xs:string" minOccurs="0"/>
+            <xs:element name="SpecialOffer" type="xs:string" minOccurs="0"/>
+            <xs:element name="RoamingEnabled" type="xs:boolean"/>
+            <xs:element name="AdditionalServices" type="tns:AdditionalServices" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CustomerDetailsResponse">
+        <xs:sequence>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="VIPCustomer" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="Address" type="tns:Address" minOccurs="0"/>
+            <xs:element name="ContactNumber" type="xs:string"/>
+            <xs:element name="Error" type="xs:string"/>
         </xs:sequence>
     </xs:complexType>
 

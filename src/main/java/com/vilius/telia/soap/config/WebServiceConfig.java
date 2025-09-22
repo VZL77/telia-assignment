@@ -29,7 +29,7 @@ public class WebServiceConfig implements WsConfigurer {
         DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
         wsdl11Definition.setPortTypeName("MobilePort");
         wsdl11Definition.setLocationUri("/ws");
-        wsdl11Definition.setTargetNamespace("http://mobile.org/telia");
+        wsdl11Definition.setTargetNamespace("http://telia.vilius.com/soap");
         wsdl11Definition.setSchema(mobileSchema);
         return wsdl11Definition;
     }
